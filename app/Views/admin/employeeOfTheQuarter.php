@@ -244,7 +244,7 @@
 
                                             <div class="row mb-1">
                                                 <div class="col-md-5 fw-bold">Nilai Prestasi</div>
-                                                <div class="col-md-7">: ${Math.floor(row.nilai)}</div>
+                                                <div class="col-md-7">: ${Math.floor(row.nilai)} Poin</div>
                                             </div>
 
                                             <div class="row mb-1">

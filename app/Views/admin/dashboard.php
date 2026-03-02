@@ -38,7 +38,7 @@
                     </div>
                 </div>
                 <div class="pc-component">
-                    <div class="card mb-3">
+                    <div class="card mb-3" style="border: 3px solid #d4af37;">
                         <h5 style="font-family: Oswald; font-weight:600; background: #3b82f6; color:#fff; padding:3px 6px; border-radius:8px; text-align:center">
                             Ahli Pertama
                         </h5>
@@ -46,7 +46,7 @@
                     </div>
                 </div>
                 <div class="pc-component" style="align-items: center;">
-                    <div class="card mb-3">
+                    <div class="card mb-3" style="border: 3px solid #d4af37;">
                         <h5 style="font-family: Oswald; font-weight:600; background: #3b82f6; color:#fff; padding:3px 6px; border-radius:8px; text-align:center">
                             Terampil / PPPK
                         </h5>
@@ -70,7 +70,7 @@
         <div class="employee-wrapper employee-year-wrapper">
             <div class="employee-grid employee-year-grid">
                 <div class="pc-component">
-                    <div class="card mb-3">
+                    <div class="card mb-3" style="border: 3px solid #d4af37;">
                         <div id="employeYear"></div>
                     </div>
                 </div>
@@ -120,178 +120,214 @@
 <!-- style css -->
 <style>
     /* ===============================
-    SECTION TITLE
-    ================================= */
+    GLOBAL
+=================================*/
+    body {
+        background: #f1f5f9;
+        font-family: 'Inter', sans-serif;
+    }
 
     .section-title {
-        font-family: Oswald;
-        text-align: center;
+        font-family: 'Oswald', sans-serif;
         font-weight: 600;
         letter-spacing: 1px;
         font-size: 22px;
-        background: #3b82f6;
+        background: linear-gradient(135deg, #2563eb, #1e40af);
         color: #fff;
-        padding: 6px 14px;
-        border-radius: 6px;
-        margin: 12px auto;
+        padding: 8px 20px;
+        border-radius: 50px;
+        margin: 20px auto;
         width: fit-content;
-    }
-
-    .card-title-custom {
-        font-family: Oswald;
-        font-weight: 600;
-        background: #3b82f6;
-        color: #fff;
-        padding: 6px;
-        text-align: center;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
     /* ===============================
-    GLOBAL WRAPPER
-    ================================= */
-
-    .employee-wrapper {
-        width: 100%;
-    }
-
+    EMPLOYEE CARD
+    =================================*/
+    /* ===============================
+    EMPLOYEE GRID FIX FULL HEIGHT
+    =================================*/
     .employee-grid {
         display: grid;
-        gap: 20px;
+        gap: 25px;
     }
 
-    /* ===============================
-    CARD STYLE
-    ================================= */
+    @media (min-width: 768px) {
+        .employee-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
 
+    /* BIKIN SEMUA KOLOM SAMA TINGGI */
     .pc-component {
         display: flex;
     }
 
     .pc-component .card {
-        flex: 1;
         display: flex;
         flex-direction: column;
-        border: 2px solid #d4af37;
-        border-radius: 10px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
+        width: 100%;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        transition: 0.3s ease;
     }
 
-    .pc-component .card>div {
+    /* Hover tetap smooth */
+    .pc-component .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    /* FOTO FIX HEIGHT */
+    .card-img-top {
+        height: 240px;
+        object-fit: cover;
+        object-position: top;
+        background: #f8fafc;
+    }
+
+    /* BODY FLEXIBLE */
+    .pc-component .card-body {
         flex: 1;
+        /* ISI PENUH */
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
+        padding: 18px;
     }
 
-    .nama-pegawai,
-    .pc-component h5 {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+    /* NAMA */
+    .nama-pegawai {
+        font-weight: 600;
+        font-size: 15px;
+        text-align: center;
+        background: linear-gradient(135deg, #facc15, #f59e0b);
+        color: #78350f;
+        padding: 6px;
+        border-radius: 6px;
+        margin-bottom: 10px;
     }
 
-    /* ===============================
-    EMPLOYEE OF THE QUARTER
-    ================================= */
-
-    /* Desktop: 3 kolom */
-    @media (min-width: 577px) {
-        .employee-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .card-img-top {
-            height: 200px;
-            object-fit: contain;
-            background-color: #f5f5f5;
-        }
-
-        h3 {
-            font-size: 26px !important;
-            background: #3b82f6;
-            color: #fff;
-        }
-
-        .nama-pegawai {
-            font-size: 14px;
-            text-align: center;
-            background-color: #ffa94d;
-            color: #4a2c00;
-            padding: 4px 10px;
-            border-radius: 4px;
-        }
+    /* TEXT FULL TAPI TIDAK KEPOTONG */
+    .card-text {
+        font-size: 13px;
+        text-align: center;
+        color: #475569;
+        line-height: 1.6;
+        word-break: break-word;
     }
 
     /* ===============================
     EMPLOYEE OF THE YEAR
-    ================================= */
-
-    /* FIX EMPLOYEE OF THE YEAR CENTER */
+=================================*/
     .employee-year-grid {
-        display: flex !important;
-        justify-content: center;
-    }
-
-    .employee-year-grid .pc-component {
-        width: 100%;
         display: flex;
         justify-content: center;
     }
 
-    .employee-year-grid .card {
-        max-width: 300px;
+
+    .year-image-wrapper {
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Wrapper gambar (yang ada position:relative itu) */
+    .employee-year-grid .card>div:first-child {
+        overflow: hidden;
+    }
+
+    /* Gambar */
+    .employee-year-grid .card-img-top {
         width: 100%;
+        height: 260px;
+        object-fit: contain;
+        display: block;
+    }
+
+    /* ===============================
+    EMPLOYEE OF THE Quarter
+    =================================*/
+    /* HILANGKAN SPACE DI CARD QUARTER */
+    .pc-component .card {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* Header nempel */
+    .pc-component .card h5 {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    /* Pastikan img tidak ada gap */
+    .card-img-top {
+        display: block;
+        /* penting biar gak ada inline gap */
+        margin: 0;
+    }
+
+    /* Pastikan body juga rapi */
+    .pc-component .card-body {
+        margin: 0;
+    }
+
+    /* ===============================
+    STAT CARD (CHART)
+=================================*/
+    .card-pegawai {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(30, 58, 138, 0.08);
+        transition: 0.3s ease;
+    }
+
+    .card-pegawai:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(30, 58, 138, 0.15);
+    }
+
+    .card-header-custom {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        padding: 10px;
+    }
+
+    .card-header-custom h5 {
+        margin: 0;
+        font-family: 'Oswald', sans-serif;
+        font-size: 14px;
+        color: #fff;
+        letter-spacing: .5px;
+    }
+
+    .card-pegawai .card-body {
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     /* ===============================
     MOBILE
-    ================================= */
-
+=================================*/
     @media (max-width: 576px) {
-
-        /* QUARTER tetap 2 kolom */
-        .employee-wrapper:not(.employee-year-wrapper) .employee-grid {
-            display: grid;
+        .employee-grid {
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
 
-        /* YEAR jadi 1 kolom dan center */
-        .employee-year-wrapper .employee-year-grid {
-            display: flex !important;
-            justify-content: center;
-        }
-
-        .employee-year-wrapper .pc-component {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .employee-year-wrapper .card {
-            max-width: 200px;
-            width: 100%;
-        }
-
         .card-img-top {
-            height: 250px;
-            object-fit: cover;
-            object-position: top;
+            height: 180px;
         }
 
-        h3 {
-            font-size: 18px !important;
-            padding: 8px 10px !important;
+        .employee-year-grid .card {
+            max-width: 220px;
         }
 
-        .nama-pegawai {
-            font-size: 14px;
-            text-align: center;
-            background-color: #fde68a;
-            color: #78350f;
-            padding: 4px 10px;
-            border-radius: 4px;
+        .section-title {
+            font-size: 18px;
         }
     }
 
@@ -785,13 +821,13 @@
 
                     res.data.quarter.forEach(row => {
                         const card = `
-                            <img class="img-fluid card-img-top" src="<?= base_url('gambar/') ?>${row.sampul}">
+                            <img class="img-fluid card-img-top" src="<?= base_url('gambar/') ?>${row.sampul}" style="border-radius: 12px 12px 0 0;">
                             <div class="card-body">
                                 <h5 class="card-title nama-pegawai">${row.namaPegawai}</h5>
-                                <p class="card-text text-justify">
+                                <p class="card-text text-justify"> Pegawai
                                     ${
                                         row.kategori == 'all' 
-                                        ? 'Pegawai' 
+                                        ? '' 
                                         : row.kategori == 'ahli' 
                                             ? 'Ahli Pertama' 
                                             : 'Terampil'
@@ -825,16 +861,31 @@
                 if (Array.isArray(res.data.year) && res.data.year.length > 0) {
 
                     res.data.year.forEach(row => {
-                        const cardd = `
-                            <img class="img-fluid card-img-top" src="<?= base_url('gambar/') ?>${row.sampul}">
+                        const card = `
+                            <div class="year-image-wrapper">
+                                <span style="
+                                    position:absolute;
+                                    top:10px;
+                                    left:10px;
+                                    background:#d4af37;
+                                    color:#fff;
+                                    padding:4px 10px;
+                                    font-size:11px;
+                                    font-weight:600;
+                                    box-shadow:0 3px 6px rgba(0,0,0,0.2);
+                                ">
+                                    ⭐ BEST
+                                </span>
+                                <img class="img-fluid card-img-top" src="<?= base_url('gambar/') ?>${row.sampul}">
+                            </div>
                             <div class="card-body">
                                 <h5 class="card-title nama-pegawai">${row.namaPegawai}</h5>
                                 <p class="card-text text-justify">
-                                    Kinerja Pegawai Terbaik Tahunan ${row.tahun}
+                                    Pegawai Terbaik Triwulan ${row.triwulan} Tahun ${row.tahun}
                                 </p>
                             </div>
-                        `;
-                        yearHTML += cardd;
+                            `;
+                        yearHTML += card;
                     });
 
                     $('#employeYear').html(yearHTML);

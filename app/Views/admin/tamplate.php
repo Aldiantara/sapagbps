@@ -42,6 +42,7 @@
   <!-- [Template CSS Files] -->
   <link rel="stylesheet" href="../assets/css/style.css" id="main-style-link">
   <link rel="stylesheet" href="../assets/css/style-preset.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 
 </head>
 <!-- [Head] end -->
@@ -321,10 +322,6 @@
               </ul>
               <div class="tab-content" id="mysrpTabContent">
                 <div class="tab-pane fade show active" id="drp-tab-1" role="tabpanel" aria-labelledby="drp-t1" tabindex="0">
-                  <a class="dropdown-item">
-                    <i class="ti ti-user"></i>
-                    <span>View Profile</span>
-                  </a>
                   <a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modalPassword">
                     <i class="ti ti-edit-circle"></i>
                     <span>Ubah Password</span>

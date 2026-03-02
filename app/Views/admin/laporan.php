@@ -387,7 +387,7 @@
             <thead>
                 <tr>
                     <th colspan="${totalKolom}">
-                        Laporan Penilaian Kinerja Pegawai Bulan ${namaBulan[bulanAngka]} Tahun ${tahun}
+                        Laporan Penilaian Kinerja Pegawai BPS Kabupaten Kolaka Timur Bulan ${namaBulan[bulanAngka]} Tahun ${tahun}
                     </th>
                 </tr>
 
@@ -514,7 +514,7 @@
         <thead>
             <tr>
                 <th colspan="${4 + kategoriList.length}">
-                    Laporan Bulanan Kinerja Pegawai bulan ${namaBulan[bulanAngka]} Tahun ${tahun}
+                    Laporan Bulanan Kinerja Pegawai BPS Kabupaten Kolaka Timur bulan ${namaBulan[bulanAngka]} Tahun ${tahun}
                 </th>
             </tr>
             <tr>
@@ -950,7 +950,7 @@
         const bulanAngka = parseInt($('#bulan').val());
         const tahun = $('#tahun').val();
         const namaBulan = ["","Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-            doc.text(`Laporan Penilaian Kinerja Pegawai Bulan ${namaBulan[bulanAngka]} Tahun ${tahun}`, doc.internal.pageSize.getWidth()/2, 30, { align: 'center' });
+            doc.text(`Laporan Penilaian Kinerja Pegawai BPS Kabupaten Kolaka Timur Bulan ${namaBulan[bulanAngka]} Tahun ${tahun}`, doc.internal.pageSize.getWidth()/2, 30, { align: 'center' });
 
         if (!data || !Array.isArray(data.header) || !Array.isArray(data.data)) {
             Swal.fire('Oops', 'Data laporan belum tersedia atau format salah!', 'warning');
@@ -1001,7 +1001,7 @@
             body: body,
             theme: 'grid',
             styles: { 
-                fontSize: 8,
+                fontSize: 7,
                 lineWidth: 0.1, 
                 halign: 'center',
                 lineColor: [0, 0, 0] },

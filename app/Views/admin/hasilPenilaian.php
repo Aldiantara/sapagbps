@@ -26,9 +26,9 @@
 
     <div class="col-sm-12">
         <div class="card-body">
+            <h5 id="judulHasil" style=" font-family: Oswald; font-weight:600; background:linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; padding:5px; border-radius:4px; margin-bottom:5px; text-align:start;"> </h5>
             <div class="table-responsive">
-                <h5 id="judulHasil" style=" font-family: Oswald; font-weight:600; background:linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; padding:5px; border-radius:4px; margin-bottom:5px; text-align:start;"> </h5>
-                <table class="table table-bordered table-striped" style="width:100%">
+                <table class="table table-bordered table-striped w-100">
                     <thead class="table-light" id="pegawaiHeader">
                         <!-- // data ajax -->
                     </thead>
@@ -44,7 +44,6 @@
 <style>
     .table-responsive {
         overflow-x: auto;
-        width: fit-content;
     }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
