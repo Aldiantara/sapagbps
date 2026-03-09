@@ -10,27 +10,27 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 
-$routes->get('/', 'LoginController::index');
+$routes->GET('/', 'LoginController::index');
 
 
 $routes->group('Login', function ($routes) {
-    $routes->get('/', 'LoginController::index');
-    $routes->match(['get', 'post'], 'login', 'LoginController::Login');
+    $routes->GET('/', 'LoginController::index');
+    $routes->match(['GET', 'POST'], 'login', 'LoginController::Login');
 });
 
-$routes->get('logout', 'LoginController::logout', ['filter' => 'auth']);
+$routes->GET('logout', 'LoginController::logout', ['filter' => 'auth']);
 
 $routes->group('dashboard', ['filter' => 'auth'], function ($routes) { //semua role
-    $routes->get('/', 'Home::index');
-    $routes->match(['get', 'post'], 'getperiode', 'Home::getPeriode');
-    $routes->match(['get', 'post'], 'getdataemploye', 'Home::getDataEmploye');
-    $routes->match(['get', 'post'], 'getpegawai', 'Home::getPegawai');
-    $routes->match(['get', 'post'], 'getpegawaibystatus', 'Home::getPegawaiByStatus');
-    $routes->match(['get', 'post'], 'getprogrespenilaian', 'Home::getProgresPenilaian');
+    $routes->GET('/', 'Home::index');
+    $routes->match(['Get', 'POST'], 'getperiode', 'Home::getPeriode');
+    $routes->match(['Get', 'POST'], 'getdataemploye', 'Home::getDataEmploye');
+    $routes->match(['Get', 'POST'], 'getpegawai', 'Home::getPegawai');
+    $routes->match(['Get', 'POST'], 'getpegawaibystatus', 'Home::getPegawaiByStatus');
+    $routes->match(['Get', 'POST'], 'getprogrespenilaian', 'Home::getProgresPenilaian');
 });
 $routes->group('hasilPenilaian', ['filter' => 'auth'], function ($routes) { //semua role
     $routes->get('/', 'HasilPenilaianController::index');
-    $routes->match(['get', 'post'], 'gethasilpenilaianpegawai', 'HasilPenilaianController::getHasilPenilaianPegawai');
+    $routes->match(['GET', 'POST'], 'gethasilpenilaianpegawai', 'HasilPenilaianController::getHasilPenilaianPegawai');
 });
 
 //Route Halaman menu pegawai.
@@ -77,8 +77,8 @@ $routes->group('subindikator', ['filter' => ['auth', 'role:admin']], function ($
 
 //Route halaman menu Aturan SubIndikator
 $routes->group('aturansubindikator', ['filter' => ['auth', 'role:admin']], function ($routers) { //role admin
-    $routers->get('/', 'AturanSubIndikatorController::index');
-    $routers->match(['get', 'post'], 'getdatasubindikator', 'AturanSubIndikatorController::getDataSubIndikator');
+    $routers->GET('/', 'AturanSubIndikatorController::index');
+    $routers->match(['GET', 'post'], 'GETdatasubindikator', 'AturanSubIndikatorController::getDataSubIndikator');
     $routers->match(['get', 'post'], 'simpanaturan', 'AturanSubIndikatorController::simpanAturan');
     $routers->match(['get', 'post'], 'hapusdataaturan', 'AturanSubIndikatorController::hapusDataAturan');
     $routers->match(['get', 'post'], 'editdataaturan', 'AturanSubIndikatorController::editDataAturan');
@@ -99,10 +99,10 @@ $routes->group('manajemenuser', ['filter' => ['auth', 'role:admin']], function (
 // route halaman menu penilaian kedisiplinan
 $routes->group('kedisiplinannilai', ['filter' => ['auth', 'role:admin, pimpinan']], function ($routers) {  //role admin
     $routers->get('/', 'KedisiplinanNilaiController::index');
-    $routers->match(['get', 'post'], 'getpegawaibyid', 'KedisiplinanNilaiController::getPegawaiById');
-    $routers->match(['get', 'post'], 'getperiode', 'KedisiplinanNilaiController::getPeriode');
-    $routers->match(['get', 'post'], 'filterdatapenilaian', 'KedisiplinanNilaiController::filterDataPenilaian');
-    $routers->match(['get', 'post'], 'simpanpenilaian', 'KedisiplinanNilaiController::simpanPenilaian');
+    $routers->match(['Get', 'POST'], 'getpegawaibyid', 'KedisiplinanNilaiController::getPegawaiById');
+    $routers->match(['GET', 'POST'], 'getperiode', 'KedisiplinanNilaiController::getPeriode');
+    $routers->match(['GET', 'POST'], 'filterdatapenilaian', 'KedisiplinanNilaiController::filterDataPenilaian');
+    $routers->match(['GET', 'POST'], 'simpanpenilaian', 'KedisiplinanNilaiController::simpanPenilaian');
 });
 
 

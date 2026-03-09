@@ -89,6 +89,70 @@
         <div id="terampil"></div>
     </div>
 </div>
+<style>
+    .quarter-title {
+        font-family: Oswald;
+        text-align: center;
+        font-weight: 700;
+        letter-spacing: 1px;
+        font-size: 30px;
+        background: linear-gradient(90deg, #0f172a, #1e293b);
+        color: white;
+        padding: 14px;
+        border-radius: 8px;
+    }
+
+    .employee-card {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: all .3s ease;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .employee-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .employee-photo {
+        width: 160px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 3px solid #d4af37;
+    }
+
+    .employee-info .row {
+        margin-bottom: 4px;
+    }
+
+    .badge-kategori {
+        background: #3b82f6;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        color: white;
+    }
+
+    .nilai-box {
+        font-size: 20px;
+        font-weight: 700;
+        color: #16a34a;
+    }
+
+    .section-title {
+        font-family: Oswald;
+        font-weight: 600;
+        letter-spacing: 1px;
+        font-size: 20px;
+        background: #2563eb;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        display: inline-block;
+    }
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script type="text/javaScript">
@@ -207,64 +271,46 @@
                 }
                 res.data.forEach(row => {
                     const card = `
-                        <div class="pc-component mb-3">
-                            <div class="card overflow-hidden">
-                                <div class="row g-0">
-                                    <div class="col-md-4 d-flex justify-content-center align-items-center">
-                                        <img
-                                            src="<?= base_url('gambar/') ?>${row.sampul}"
-                                            class="img-fluid rounded-md-start"
-                                            style="
-                                                width: 60%;
-                                                height: 100%;
-                                                max-height: 260px;
-                                                object-fit: contain;
-                                                background: transparent;
-                                                border: 3px solid #d4af37;
-                                                box-shadow: 0 4px 10px rgba(0,0,0,.25);
-                                            ">
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="card-body">
-
-                                            <div class="row mb-1">
-                                                <div class="col-md-5 fw-bold">Nama</div>
-                                                <div class="col-md-7">: ${row.namaPegawai}</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-md-5 fw-bold">NIP</div>
-                                                <div class="col-md-7">: ${row.nip}</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-md-5 fw-bold">Jabatan</div>
-                                                <div class="col-md-7">: ${row.namaJabatan}</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-md-5 fw-bold">Nilai Prestasi</div>
-                                                <div class="col-md-7">: ${Math.floor(row.nilai)} Poin</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-md-5 fw-bold">Ditetapkan Oleh</div>
-                                                <div class="col-md-7">: 
-                                                    ${row.ditetapkanOleh == 'pimpinan' ? 'Pimpinan' : 'Admin'} 
-                                                    Kantor BPS Kabupaten Kolaka Timur
-                                                </div>
-                                            </div>
-                                            <small class="text-muted d-block mt-2">
-                                                ${
-                                                    row.kategori == 'all' 
-                                                    ? 'Pegawai' 
-                                                    : row.kategori == 'ahli' 
-                                                        ? 'Ahli Pertama' 
-                                                        : 'Terampil'
-                                                }
-                                                Terbaik Triwulan ${row.triwulan} Tahun ${row.tahun}
-                                            </small>
+                        <div class="card employee-card mb-3">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-3 text-center">
+                                        <img src="<?= base_url('gambar/') ?>${row.sampul}" class="employee-photo mb-2">
+                                        <div class="badge-kategori">
+                                            ${
+                                            row.kategori == 'all'
+                                            ? 'Pegawai Terbaik'
+                                            : row.kategori == 'ahli'
+                                            ? 'Ahli Pertama'
+                                            : 'Terampil / PPPK'
+                                            }
                                         </div>
+                                    </div>
+                                    <div class="col-md-9 employee-info">
+                                    <h5 style="font-weight:700">${row.namaPegawai}</h5>
+                                        <div class="row">
+                                            <div class="col-md-4 fw-bold">NIP</div>
+                                            <div class="col-md-8">: ${row.nip}</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4 fw-bold">Jabatan</div>
+                                            <div class="col-md-8">: ${row.namaJabatan}</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4 fw-bold">Nilai Prestasi</div>
+                                            <div class="col-md-8 nilai-box">: ${Math.floor(row.nilai)} Poin</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4 fw-bold">Ditetapkan Oleh</div>
+                                                <div class="col-md-8">:
+                                                ${row.ditetapkanOleh == 'pimpinan' ? 'Pimpinan' : 'Admin'}
+                                                Kantor BPS Kabupaten Kolaka Timur
+                                            </div>
+                                        </div>
+                                        <small class="text-muted mt-2 d-block">
+                                            Employee of The Quarter
+                                            Triwulan ${row.triwulan} Tahun ${row.tahun}
+                                        </small>
                                     </div>
                                 </div>
                             </div>

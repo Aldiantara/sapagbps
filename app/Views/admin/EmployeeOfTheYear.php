@@ -39,6 +39,65 @@
         <div id="employeeOfTheYear"></div>
     </div>
 </div>
+<style>
+    .year-title {
+        font-family: Oswald;
+        text-align: center;
+        font-weight: 700;
+        font-size: 32px;
+        letter-spacing: 1px;
+        background: linear-gradient(90deg, #111827, #1f2937);
+        color: white;
+        padding: 14px;
+        border-radius: 8px;
+    }
+
+    .award-card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all .3s ease;
+    }
+
+    .award-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+    }
+
+    .award-photo {
+        width: 180px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 4px solid gold;
+    }
+
+    .award-badge {
+        background: linear-gradient(45deg, #facc15, #f59e0b);
+        color: #111;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .award-score {
+        font-size: 22px;
+        font-weight: 700;
+        color: #16a34a;
+    }
+
+    .award-label {
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .award-icon {
+        font-size: 26px;
+    }
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script type="text/javaScript">
@@ -136,73 +195,54 @@
 
                 res.data.forEach(row => {
                     const card = `
-                        <div class="pc-component mb-3">
-                            <div class="card overflow-hidden">
-                                <div class="row g-0">
-                                    <div class="col-md-4 d-flex justify-content-center align-items-center">
-                                        <img
-                                            src="<?= base_url('gambar/') ?>${row.sampul}"
-                                            class="img-fluid rounded-md-start"
-                                            style="
-                                                width: 60%;
-                                                height: 100%;
-                                                max-height: 260px;
-                                                object-fit: contain;
-                                                background: transparent;
-                                                border: 3px solid #d4af37;
-                                                box-shadow: 0 4px 10px rgba(0,0,0,.25);
-                                            ">
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="card-body">
-
-                                            <div class="row mb-1">
-                                                <div class="col-12 col-md-5 fw-bold">Nama</div>
-                                                <div class="col-12 col-md-7">: ${row.namaPegawai}</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-12 col-md-5 fw-bold">NIP</div>
-                                                <div class="col-12 col-md-7">: ${row.nip}</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-12 col-md-5 fw-bold">Jabatan</div>
-                                                <div class="col-12 col-md-7">: ${row.namaJabatan}</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-12 col-md-5 fw-bold">Fungsional</div>
-                                                <div class="col-12 col-md-7">
-                                                    : ${row.jenisFungsional == 1 ? 'Terampil' : 'Ahli Pertama'}
-                                                </div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-12 col-md-5 fw-bold">Nilai Prestasi Kinerja Tahunan</div>
-                                                <div class="col-12 col-md-7">: ${Math.floor(row.nilai)} Poin</div>
-                                            </div>
-
-                                            <div class="row mb-1">
-                                                <div class="col-12 col-md-5 fw-bold">Ditetapkan Oleh</div>
-                                                <div class="col-12 col-md-7">: ${row.ditetapkanOleh == 'pimpinan' ? 'Pimpinan' : 'Admin'} Kantor BPS Kabupaten Kolaka Timur</div>
-                                            </div>
-
-                                            <small class="text-muted d-block mt-2">
-                                                Kinerja Pegawai Terbaik Tahun ${row.tahun}
-                                            </small>
-
+                        <div class="card award-card mb-4">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-3 text-center">
+                                        <img src="<?= base_url('gambar/') ?>${row.sampul}" class="award-photo mb-2">
+                                        <div class="award-badge">
+                                            Employee of the Year
                                         </div>
                                     </div>
-
+                                    <div class="col-md-9">
+                                        <h4 style="font-weight:700">${row.namaPegawai}</h4>
+                                        <div class="row mb-1">
+                                            <div class="col-md-4 award-label">NIP</div>
+                                            <div class="col-md-8">: ${row.nip}</div>
+                                        </div>
+                                        <div class="row mb-1">
+                                            <div class="col-md-4 award-label">Jabatan</div>
+                                            <div class="col-md-8">: ${row.namaJabatan}</div>
+                                        </div>
+                                        <div class="row mb-1">
+                                            <div class="col-md-4 award-label">Fungsional</div>
+                                            <div class="col-md-8">:
+                                                ${row.jenisFungsional == 1 ? 'Terampil' : 'Ahli Pertama'}
+                                            </div>
+                                        </div>
+                                        <div class="row mb-1">
+                                            <div class="col-md-4 award-label">Nilai Prestasi Tahunan</div>
+                                                <div class="col-md-8 award-score">:
+                                                ${Math.floor(row.nilai)} Poin
+                                            </div>
+                                        </div>
+                                        <div class="row mb-1">
+                                            <div class="col-md-4 award-label">Ditetapkan Oleh</div>
+                                                <div class="col-md-8">:
+                                                ${row.ditetapkanOleh == 'pimpinan' ? 'Pimpinan' : 'Admin'}
+                                                Kantor BPS Kabupaten Kolaka Timur
+                                            </div>
+                                        </div>
+                                        <small class="text-muted mt-2 d-block">
+                                        Pegawai Terbaik Tahun ${row.tahun}
+                                        </small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     `;
-
                     employeeOfTheYear += card;
                 });
-
                 $('#employeeOfTheYear').html(employeeOfTheYear);
             }
         });

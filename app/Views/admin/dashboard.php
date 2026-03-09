@@ -205,7 +205,7 @@
         background: linear-gradient(135deg, #facc15, #f59e0b);
         color: #78350f;
         padding: 6px;
-        border-radius: 6px;
+        border-radius: 20px;
         margin-bottom: 10px;
     }
 

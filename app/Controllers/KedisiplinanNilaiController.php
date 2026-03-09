@@ -85,7 +85,7 @@ class KedisiplinanNilaiController extends BaseController
     function simpanPenilaian()
     {
         $post = $this->request->getPost();
-        dd($post);
+        // dd($post);
 
         if (
             empty($post['idPegawai']) ||

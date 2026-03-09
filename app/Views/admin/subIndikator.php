@@ -201,7 +201,7 @@
     function tambahDataSubIndikator() {
         $('#form-tampil-data-SubIndikator').hide();
         $('#form-tambah-data-SubIndikator').show();
-        $('#form-update-data-SubIndikator').show();
+        $('#form-update-data-SubIndikator').hide();
         loadKategori('#indikator');
     }
 
